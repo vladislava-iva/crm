@@ -9,9 +9,19 @@
 </head>
 <body>
     <header class="top">
-        <div class="top-in">
+        <div class="top-in" id="topIn">
             {% if user.is_authenticated %}
-                <nav>
+                <div class="top-mob">
+                    <a class="brand" href="{% url 'glav' %}">CRM</a>
+                    <button class="burger" type="button" id="burgerBtn"
+                            aria-label="Открыть меню" aria-expanded="false" aria-controls="topNav">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+
+                <nav id="topNav">
                     <a href="{% url 'glav' %}" {% if tab == 'g' %}class="active"{% endif %}>главная</a>
                     <a href="{% url 'zlist' %}" {% if tab == 'z' %}class="active"{% endif %}>заявки</a>
                     <a href="{% url 'klist' %}" {% if tab == 'k' %}class="active"{% endif %}>клиенты</a>
@@ -45,5 +55,27 @@
 
         {% block content %}{% endblock %}
     </main>
+
+    <script>
+        (function () {
+            var btn = document.getElementById("burgerBtn");
+            var topIn = document.getElementById("topIn");
+            if (!btn || !topIn) return;
+
+            btn.addEventListener("click", function () {
+                var open = topIn.classList.toggle("menu-open");
+                btn.classList.toggle("open", open);
+                btn.setAttribute("aria-expanded", open ? "true" : "false");
+            });
+
+            document.addEventListener("click", function (e) {
+                if (topIn.classList.contains("menu-open") && !topIn.contains(e.target)) {
+                    topIn.classList.remove("menu-open");
+                    btn.classList.remove("open");
+                    btn.setAttribute("aria-expanded", "false");
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
